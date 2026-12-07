@@ -1,0 +1,6 @@
+{
+  "name": "Cadence — Keyboard-First Kanban Board",
+  "description": "A fast, keyboard-friendly Kanban task board with drag-and-drop columns, color-coded priority labels, due dates, instant search filtering, and quick task creation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

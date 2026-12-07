@@ -1,0 +1,192 @@
+import { ColumnId, Priority, Task } from '../types/kanban';
+import { addDaysLocalISO, getReminderPresetISO } from '../utils/dateUtils';
+
+export function createInitialTasks(): Task[] {
+  const now = new Date().toISOString();
+
+  return [
+    {
+      id: 'task-101',
+      title: 'Audit keyboard focus order across checkout flow',
+      description:
+        'Verify Tab sequence, Esc dismissal, and visible focus rings on shipping and payment steps.',
+      columnId: ColumnId.Today,
+      priority: Priority.Urgent,
+      tags: ['accessibility', 'checkout'],
+      subtasks: [
+        { id: 'sub-101-1', title: 'Audit shipping step tab order', completed: true },
+        { id: 'sub-101-2', title: 'Verify Esc closes address modal', completed: true },
+        { id: 'sub-101-3', title: 'Check payment button focus rings', completed: false },
+      ],
+      dueDate: addDaysLocalISO(0),
+      reminder: getReminderPresetISO(0, 14, 30),
+      completedAt: null,
+      createdAt: addDaysLocalISO(-2),
+      updatedAt: now,
+    },
+    {
+      id: 'task-102',
+      title: 'Fix webhook retry backoff on 429 rate limits',
+      description:
+        'Respect Retry-After header before scheduling exponential backoff in queue worker.',
+      columnId: ColumnId.InProgress,
+      priority: Priority.Urgent,
+      tags: ['backend', 'api'],
+      dueDate: addDaysLocalISO(-1),
+      reminder: null,
+      completedAt: null,
+      createdAt: addDaysLocalISO(-3),
+      updatedAt: now,
+    },
+    {
+      id: 'task-103',
+      title: 'Finalize Q4 release notes and changelog',
+      description:
+        'Summarize migration steps for workspace admins and link updated API docs.',
+      columnId: ColumnId.Today,
+      priority: Priority.High,
+      tags: ['release', 'docs'],
+      blockedBy: ['task-102'],
+      subtasks: [
+        { id: 'sub-103-1', title: 'Draft admin migration guide', completed: true },
+        { id: 'sub-103-2', title: 'Link updated webhook API docs', completed: false },
+      ],
+      dueDate: addDaysLocalISO(1),
+      reminder: getReminderPresetISO(1, 9, 0),
+      recurrence: 'weekly',
+      completedAt: null,
+      createdAt: addDaysLocalISO(-1),
+      updatedAt: now,
+    },
+    {
+      id: 'task-104',
+      title: 'Implement CSV export for monthly usage report',
+      description:
+        'Stream rows directly with UTF-8 BOM so Excel opens localized team names cleanly.',
+      columnId: ColumnId.InProgress,
+      priority: Priority.High,
+      tags: ['reporting', 'backend'],
+      subtasks: [
+        { id: 'sub-104-1', title: 'Add UTF-8 BOM header to stream', completed: true },
+        { id: 'sub-104-2', title: 'Escape localized commas and quotes', completed: false },
+        { id: 'sub-104-3', title: 'Verify 50k-row memory footprint', completed: false },
+      ],
+      dueDate: addDaysLocalISO(2),
+      recurrence: 'monthly',
+      completedAt: null,
+      createdAt: addDaysLocalISO(-2),
+      updatedAt: now,
+    },
+    {
+      id: 'task-105',
+      title: 'Design empty states for archived project views',
+      description:
+        'Keep copy concise and provide a direct restore action without extra confirmation dialogs.',
+      columnId: ColumnId.Backlog,
+      priority: Priority.Medium,
+      tags: ['design', 'ui'],
+      blockedBy: ['task-108'],
+      dueDate: addDaysLocalISO(5),
+      completedAt: null,
+      createdAt: addDaysLocalISO(-4),
+      updatedAt: now,
+    },
+    {
+      id: 'task-106',
+      title: 'Consolidate duplicate date-parsing helpers',
+      description:
+        'Replace ad-hoc UTC string slicing with shared local date utilities across client modules.',
+      columnId: ColumnId.Backlog,
+      priority: Priority.Low,
+      tags: ['refactor'],
+      dueDate: addDaysLocalISO(9),
+      completedAt: null,
+      createdAt: addDaysLocalISO(-5),
+      updatedAt: now,
+    },
+    {
+      id: 'task-107',
+      title: 'Benchmark virtualized list scroll performance',
+      description:
+        'Test 2,500+ rows on mid-tier hardware and confirm frame times stay under 16ms.',
+      columnId: ColumnId.Backlog,
+      priority: Priority.Medium,
+      tags: ['performance', 'ui'],
+      dueDate: null,
+      completedAt: null,
+      createdAt: addDaysLocalISO(-1),
+      updatedAt: now,
+    },
+    {
+      id: 'task-108',
+      title: 'Publish updated contrast tokens for dark mode',
+      description:
+        'Raised muted secondary text to slate-400 on slate-900 surfaces for 4.5:1 compliance.',
+      columnId: ColumnId.Done,
+      priority: Priority.High,
+      tags: ['design', 'accessibility'],
+      subtasks: [
+        { id: 'sub-108-1', title: 'Audit muted slate tokens', completed: true },
+        { id: 'sub-108-2', title: 'Confirm 4.5:1 AA contrast', completed: true },
+      ],
+      dueDate: addDaysLocalISO(-2),
+      completedAt: addDaysLocalISO(0),
+      createdAt: addDaysLocalISO(-3),
+      updatedAt: now,
+    },
+    {
+      id: 'task-109',
+      title: 'Add keyboard shortcut cheatsheet modal',
+      description:
+        'Triggerable with ? key anywhere outside text inputs.',
+      columnId: ColumnId.Done,
+      priority: Priority.Low,
+      tags: ['ui', 'accessibility'],
+      dueDate: addDaysLocalISO(-3),
+      completedAt: addDaysLocalISO(-1),
+      createdAt: addDaysLocalISO(-4),
+      updatedAt: now,
+    },
+    {
+      id: 'task-110',
+      title: 'Ship OAuth token refresh jitter protection',
+      description:
+        'Prevent thundering herd refresh requests across concurrent browser tabs.',
+      columnId: ColumnId.Done,
+      priority: Priority.Urgent,
+      tags: ['backend', 'security'],
+      dueDate: addDaysLocalISO(-3),
+      completedAt: addDaysLocalISO(-1),
+      createdAt: addDaysLocalISO(-5),
+      updatedAt: now,
+    },
+    {
+      id: 'task-111',
+      title: 'Migrate billing invoices to tabular numerals',
+      description:
+        'Align currency columns across PDF receipts and web billing history.',
+      columnId: ColumnId.Archive,
+      priority: Priority.Medium,
+      tags: ['billing', 'ui'],
+      dueDate: addDaysLocalISO(-4),
+      completedAt: addDaysLocalISO(-3),
+      archivedAt: new Date(Date.now() - 3 * 86_400_000).toISOString(),
+      createdAt: addDaysLocalISO(-6),
+      updatedAt: now,
+    },
+    {
+      id: 'task-112',
+      title: 'Configure automated Playwright smoke suite',
+      description:
+        'Run core board drag-and-drop and keyboard shortcut assertions on every PR.',
+      columnId: ColumnId.Archive,
+      priority: Priority.High,
+      tags: ['qa', 'release'],
+      dueDate: addDaysLocalISO(-5),
+      completedAt: addDaysLocalISO(-5),
+      archivedAt: new Date(Date.now() - 5 * 86_400_000).toISOString(),
+      createdAt: addDaysLocalISO(-6),
+      updatedAt: now,
+    },
+  ];
+}
